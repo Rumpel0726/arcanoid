@@ -1,0 +1,57 @@
+digraph before {
+  graph [rankdir=TB,ranksep=0.25,nodesep=0.20,bgcolor="white",pad=0.12,ordering=out];
+  node [shape=plain,fontname="Consolas",fontsize=16];
+  edge [color="#68778b",arrowsize=0.65];
+  launch [label=<<TABLE STYLE="rounded" BORDER="1" CELLBORDER="0" CELLSPACING="1" CELLPADDING="3" COLOR="#c0582b"><TR><TD BGCOLOR="#fbe3d6"><B>start_game</B></TD></TR></TABLE>>];
+  init [label=<<TABLE STYLE="rounded" BORDER="1" CELLBORDER="0" CELLSPACING="1" CELLPADDING="3" COLOR="#c0582b"><TR><TD BGCOLOR="#fbe3d6"><B>Game.__init__</B></TD></TR><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="13">levels[i]</FONT></TD></TR></TABLE>>];
+  start [label=<<TABLE STYLE="rounded" BORDER="1" CELLBORDER="0" CELLSPACING="1" CELLPADDING="3" COLOR="#c0582b"><TR><TD BGCOLOR="#fbe3d6"><B>Game.start</B></TD></TR><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="13">while · if · levels[i]</FONT></TD></TR></TABLE>>];
+  reset [label=<<TABLE STYLE="rounded" BORDER="1" CELLBORDER="0" CELLSPACING="1" CELLPADDING="3" COLOR="#c0582b"><TR><TD BGCOLOR="#fbe3d6"><B>Game.set_game</B></TD></TR><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="13">levels[i]</FONT></TD></TR></TABLE>>];
+  build [label=<<TABLE STYLE="rounded" BORDER="2" CELLBORDER="0" CELLSPACING="1" CELLPADDING="3" COLOR="#2e7d4f"><TR><TD BGCOLOR="#e3f1e6"><B>[+] make_level_bricks</B></TD></TR><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="13">for i · range · len</FONT></TD></TR><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="13">[+] for j · range · len</FONT></TD></TR><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="13">[i][j] · if != 0 · append</FONT></TD></TR></TABLE>>];
+  win [label=<<TABLE STYLE="rounded" BORDER="1" CELLBORDER="0" CELLSPACING="1" CELLPADDING="3" COLOR="#c0582b"><TR><TD BGCOLOR="#fbe3d6"><B>is_level_win</B></TD></TR><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="13">&lt; 10</FONT></TD></TR></TABLE>>];
+  count [label=<<TABLE STYLE="rounded" BORDER="2" CELLBORDER="0" CELLSPACING="1" CELLPADDING="3" COLOR="#c0582b"><TR><TD BGCOLOR="#fbe3d6"><B>[+] count_visible_bricks</B></TD></TR><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="13">for · if == 1 · += 1</FONT></TD></TR></TABLE>>];
+  draw [label=<<TABLE STYLE="rounded" BORDER="1" CELLBORDER="0" CELLSPACING="1" CELLPADDING="3" COLOR="#c0582b"><TR><TD BGCOLOR="#fbe3d6"><B>draw_bricks</B></TD></TR><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="13">for · range · len · [i]</FONT></TD></TR><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="13">if == 1</FONT></TD></TR></TABLE>>];
+  move [label=<<TABLE STYLE="rounded" BORDER="1" CELLBORDER="0" CELLSPACING="1" CELLPADDING="3" COLOR="#c0582b"><TR><TD BGCOLOR="#fbe3d6"><B>Ball.move</B></TD></TR><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="13">for · range · len · [i] · if</FONT></TD></TR></TABLE>>];
+  hit [label=<<TABLE STYLE="rounded" BORDER="1" CELLBORDER="0" CELLSPACING="1" CELLPADDING="3" COLOR="#c0582b"><TR><TD BGCOLOR="#fbe3d6"><B>is_brick_hit</B></TD></TR><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="13">colliderect · and · == 1</FONT></TD></TR></TABLE>>];
+  factory [label=<<TABLE STYLE="rounded" BORDER="1" CELLBORDER="0" CELLSPACING="1" CELLPADDING="3" COLOR="#2f5d9a"><TR><TD BGCOLOR="#e2ebf7"><B>make_brick *</B></TD></TR><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="13">if / elif · st</FONT></TD></TR></TABLE>>];
+  brick [label=<<TABLE STYLE="rounded" BORDER="1" CELLBORDER="0" CELLSPACING="1" CELLPADDING="3" COLOR="#2f5d9a"><TR><TD BGCOLOR="#e2ebf7"><B>Brick.__init__</B></TD></TR><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="13">.поле · st</FONT></TD></TR></TABLE>>];
+  pos [label=<<TABLE STYLE="rounded" BORDER="1" CELLBORDER="0" CELLSPACING="1" CELLPADDING="3" COLOR="#c0582b"><TR><TD BGCOLOR="#fbe3d6"><B>Brick.set_pos</B></TD></TR><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="13">.поле · st</FONT></TD></TR></TABLE>>];
+  rect [label=<<TABLE STYLE="rounded" BORDER="1" CELLBORDER="0" CELLSPACING="1" CELLPADDING="3" COLOR="#2e7d4f"><TR><TD BGCOLOR="#e3f1e6"><B>brick_rect_by_pos</B></TD></TR><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="13">+ · ×</FONT></TD></TR></TABLE>>];
+  pg [label=<<TABLE STYLE="rounded" BORDER="1" CELLBORDER="0" CELLSPACING="1" CELLPADDING="3" COLOR="#8a8a8a"><TR><TD BGCOLOR="#eeeeee"><B>pygame.Rect</B></TD></TR></TABLE>>];
+  vis [label=<<TABLE STYLE="rounded" BORDER="1" CELLBORDER="0" CELLSPACING="1" CELLPADDING="3" COLOR="#c0582b"><TR><TD BGCOLOR="#fbe3d6"><B>Brick.get_visible</B></TD></TR><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="13">.disp</FONT></TD></TR></TABLE>>];
+  get [label=<<TABLE STYLE="rounded" BORDER="1" CELLBORDER="0" CELLSPACING="1" CELLPADDING="3" COLOR="#c0582b"><TR><TD BGCOLOR="#fbe3d6"><B>Brick.get_rect</B></TD></TR><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="13">.brick_rect</FONT></TD></TR></TABLE>>];
+  render [label=<<TABLE STYLE="rounded" BORDER="1" CELLBORDER="0" CELLSPACING="1" CELLPADDING="3" COLOR="#c0582b"><TR><TD BGCOLOR="#fbe3d6"><B>Brick.draw *</B></TD></TR><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="13">.color · .brick_rect</FONT></TD></TR></TABLE>>];
+  paint [label=<<TABLE STYLE="rounded" BORDER="1" CELLBORDER="0" CELLSPACING="1" CELLPADDING="3" COLOR="#8a8a8a"><TR><TD BGCOLOR="#eeeeee"><B>pygame.draw.rect</B></TD></TR></TABLE>>];
+  L0 [fontname="Segoe UI",fontsize=14,fontcolor="#1f4e8c",label="Запуск"];
+  {rank=same; L0; launch;}
+  L1 [fontname="Segoe UI",fontsize=14,fontcolor="#1f4e8c",label="Игра"];
+  {rank=same; L1; init; start;}
+  L2 [fontname="Segoe UI",fontsize=14,fontcolor="#1f4e8c",label="Подготовка и кадр"];
+  {rank=same; L2; reset; win; draw; move;}
+  L3 [fontname="Segoe UI",fontsize=14,fontcolor="#1f4e8c",label="Игровая логика"];
+  {rank=same; L3; build; count; hit;}
+  L4 [fontname="Segoe UI",fontsize=14,fontcolor="#1f4e8c",label="Создание"];
+  {rank=same; L4; factory;}
+  L5 [fontname="Segoe UI",fontsize=14,fontcolor="#1f4e8c",label="Методы Brick"];
+  {rank=same; L5; brick; pos; vis; render; get;}
+  L6 [fontname="Segoe UI",fontsize=14,fontcolor="#1f4e8c",label="Геометрия и вывод"];
+  {rank=same; L6; rect; paint;}
+  L7 [fontname="Segoe UI",fontsize=14,fontcolor="#1f4e8c",label="Библиотека"];
+  {rank=same; L7; pg;}
+  L0 -> L1 -> L2 -> L3 -> L4 -> L5 -> L6 -> L7 [style=invis,weight=70];
+  launch -> {init start};
+  start -> {reset build win draw move};
+  init -> build;
+  reset -> build;
+  win -> count;
+  move -> hit;
+  render -> paint;
+  factory -> {brick pos};
+  brick -> rect;
+  pos -> rect;
+  rect -> pg;
+  build -> factory;
+  count -> vis;
+  draw -> {vis render};
+  hit -> {vis get};
+  graph [fontname="Segoe UI",fontsize=14,label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="4"><TR><TD BGCOLOR="#fbe3d6">Действие</TD><TD BGCOLOR="#e3f1e6">Вычисление</TD><TD BGCOLOR="#e2ebf7">Данные</TD><TD BGCOLOR="#eeeeee">Язык и библиотеки</TD><TD>[+] Место замены    * Спорное положение</TD></TR></TABLE>>];
+}

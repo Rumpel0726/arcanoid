@@ -1,0 +1,83 @@
+digraph after {
+  graph [rankdir=TB,ranksep=0.25,nodesep=0.20,bgcolor="white",pad=0.12,ordering=out];
+  node [shape=plain,fontname="Consolas",fontsize=16];
+  edge [color="#68778b",arrowsize=0.65];
+  launch [label=<<TABLE STYLE="rounded" BORDER="1" CELLBORDER="0" CELLSPACING="1" CELLPADDING="3" COLOR="#c0582b"><TR><TD BGCOLOR="#fbe3d6"><B>start_game</B></TD></TR></TABLE>>];
+  init [label=<<TABLE STYLE="rounded" BORDER="1" CELLBORDER="0" CELLSPACING="1" CELLPADDING="3" COLOR="#c0582b"><TR><TD BGCOLOR="#fbe3d6"><B>Game.__init__</B></TD></TR><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="13">levels[i]</FONT></TD></TR></TABLE>>];
+  start [label=<<TABLE STYLE="rounded" BORDER="1" CELLBORDER="0" CELLSPACING="1" CELLPADDING="3" COLOR="#c0582b"><TR><TD BGCOLOR="#fbe3d6"><B>Game.start</B></TD></TR><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="13">while · if · levels[i]</FONT></TD></TR></TABLE>>];
+  reset [label=<<TABLE STYLE="rounded" BORDER="1" CELLBORDER="0" CELLSPACING="1" CELLPADDING="3" COLOR="#c0582b"><TR><TD BGCOLOR="#fbe3d6"><B>Game.set_game</B></TD></TR><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="13">levels[i]</FONT></TD></TR></TABLE>>];
+  build [label=<<TABLE STYLE="rounded" BORDER="2" CELLBORDER="0" CELLSPACING="1" CELLPADDING="3" COLOR="#2e7d4f"><TR><TD BGCOLOR="#e3f1e6"><B>[+] make_level_bricks</B></TD></TR><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="13">list</FONT></TD></TR></TABLE>>];
+  win [label=<<TABLE STYLE="rounded" BORDER="1" CELLBORDER="0" CELLSPACING="1" CELLPADDING="3" COLOR="#c0582b"><TR><TD BGCOLOR="#fbe3d6"><B>is_level_win</B></TD></TR><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="13">&lt; 10</FONT></TD></TR></TABLE>>];
+  count [label=<<TABLE STYLE="rounded" BORDER="2" CELLBORDER="0" CELLSPACING="1" CELLPADDING="3" COLOR="#c0582b"><TR><TD BGCOLOR="#fbe3d6"><B>[+] count_visible_bricks</B></TD></TR></TABLE>>];
+  draw [label=<<TABLE STYLE="rounded" BORDER="1" CELLBORDER="0" CELLSPACING="1" CELLPADDING="3" COLOR="#c0582b"><TR><TD BGCOLOR="#fbe3d6"><B>draw_bricks</B></TD></TR><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="13">for · if</FONT></TD></TR></TABLE>>];
+  move [label=<<TABLE STYLE="rounded" BORDER="1" CELLBORDER="0" CELLSPACING="1" CELLPADDING="3" COLOR="#c0582b"><TR><TD BGCOLOR="#fbe3d6"><B>Ball.move</B></TD></TR><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="13">for · range · len · [i] · if</FONT></TD></TR></TABLE>>];
+  hit [label=<<TABLE STYLE="rounded" BORDER="1" CELLBORDER="0" CELLSPACING="1" CELLPADDING="3" COLOR="#c0582b"><TR><TD BGCOLOR="#fbe3d6"><B>is_brick_hit</B></TD></TR><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="13">colliderect · and</FONT></TD></TR></TABLE>>];
+  factory [label=<<TABLE STYLE="rounded" BORDER="1" CELLBORDER="0" CELLSPACING="1" CELLPADDING="3" COLOR="#2f5d9a"><TR><TD BGCOLOR="#e2ebf7"><B>make_brick *</B></TD></TR><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="13">if / elif · st</FONT></TD></TR></TABLE>>];
+  brick [label=<<TABLE STYLE="rounded" BORDER="1" CELLBORDER="0" CELLSPACING="1" CELLPADDING="3" COLOR="#2f5d9a"><TR><TD BGCOLOR="#e2ebf7"><B>Brick.__init__</B></TD></TR><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="13">.поле · st</FONT></TD></TR></TABLE>>];
+  pos [label=<<TABLE STYLE="rounded" BORDER="1" CELLBORDER="0" CELLSPACING="1" CELLPADDING="3" COLOR="#c0582b"><TR><TD BGCOLOR="#fbe3d6"><B>Brick.set_pos</B></TD></TR><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="13">.поле · st</FONT></TD></TR></TABLE>>];
+  rect [label=<<TABLE STYLE="rounded" BORDER="1" CELLBORDER="0" CELLSPACING="1" CELLPADDING="3" COLOR="#2e7d4f"><TR><TD BGCOLOR="#e3f1e6"><B>brick_rect_by_pos</B></TD></TR><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="13">+ · ×</FONT></TD></TR></TABLE>>];
+  pg [label=<<TABLE STYLE="rounded" BORDER="1" CELLBORDER="0" CELLSPACING="1" CELLPADDING="3" COLOR="#8a8a8a"><TR><TD BGCOLOR="#eeeeee"><B>pygame.Rect</B></TD></TR></TABLE>>];
+  vis [label=<<TABLE STYLE="rounded" BORDER="1" CELLBORDER="0" CELLSPACING="1" CELLPADDING="3" COLOR="#c0582b"><TR><TD BGCOLOR="#fbe3d6"><B>Brick.get_visible</B></TD></TR><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="13">.disp</FONT></TD></TR></TABLE>>];
+  get [label=<<TABLE STYLE="rounded" BORDER="1" CELLBORDER="0" CELLSPACING="1" CELLPADDING="3" COLOR="#c0582b"><TR><TD BGCOLOR="#fbe3d6"><B>Brick.get_rect</B></TD></TR><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="13">.brick_rect</FONT></TD></TR></TABLE>>];
+  render [label=<<TABLE STYLE="rounded" BORDER="1" CELLBORDER="0" CELLSPACING="1" CELLPADDING="3" COLOR="#c0582b"><TR><TD BGCOLOR="#fbe3d6"><B>Brick.draw *</B></TD></TR><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="13">.color · .brick_rect</FONT></TD></TR></TABLE>>];
+  paint [label=<<TABLE STYLE="rounded" BORDER="1" CELLBORDER="0" CELLSPACING="1" CELLPADDING="3" COLOR="#8a8a8a"><TR><TD BGCOLOR="#eeeeee"><B>pygame.draw.rect</B></TD></TR></TABLE>>];
+  rows [label=<<TABLE STYLE="rounded" BORDER="1" CELLBORDER="0" CELLSPACING="1" CELLPADDING="3" COLOR="#2e7d4f"><TR><TD BGCOLOR="#e3f1e6"><B>map_with_index</B></TD></TR><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="13">строки · enumerate</FONT></TD></TR><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="13">for · append</FONT></TD></TR></TABLE>>];
+  codes [label=<<TABLE STYLE="rounded" BORDER="1" CELLBORDER="0" CELLSPACING="1" CELLPADDING="3" COLOR="#2e7d4f"><TR><TD BGCOLOR="#e3f1e6"><B>map_with_index</B></TD></TR><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="13">коды · enumerate</FONT></TD></TR><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="13">for · append</FONT></TD></TR></TABLE>>];
+  flatten [label=<<TABLE STYLE="rounded" BORDER="1" CELLBORDER="0" CELLSPACING="1" CELLPADDING="3" COLOR="#2e7d4f"><TR><TD BGCOLOR="#e3f1e6"><B>concat</B></TD></TR><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="13">chain.from_iterable</FONT></TD></TR><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="13">list</FONT></TD></TR></TABLE>>];
+  mapping [label=<<TABLE STYLE="rounded" BORDER="1" CELLBORDER="0" CELLSPACING="1" CELLPADDING="3" COLOR="#8a8a8a"><TR><TD BGCOLOR="#eeeeee"><B>map</B></TD></TR></TABLE>>];
+  row [label=<<TABLE STYLE="rounded" BORDER="2" CELLBORDER="0" CELLSPACING="1" CELLPADDING="3" COLOR="#2e7d4f"><TR><TD BGCOLOR="#e3f1e6"><B>[+] row_to_cells</B></TD></TR><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="13">list</FONT></TD></TR></TABLE>>];
+  cell [label=<<TABLE STYLE="rounded" BORDER="1" CELLBORDER="0" CELLSPACING="1" CELLPADDING="3" COLOR="#2e7d4f"><TR><TD BGCOLOR="#e3f1e6"><B>make_cell</B></TD></TR><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="13">(code, x, y)</FONT></TD></TR></TABLE>>];
+  nonempty [label=<<TABLE STYLE="rounded" BORDER="1" CELLBORDER="0" CELLSPACING="1" CELLPADDING="3" COLOR="#2e7d4f"><TR><TD BGCOLOR="#e3f1e6"><B>is_nonempty</B></TD></TR><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="13">code != 0</FONT></TD></TR></TABLE>>];
+  fromcell [label=<<TABLE STYLE="rounded" BORDER="1" CELLBORDER="0" CELLSPACING="1" CELLPADDING="3" COLOR="#2f5d9a"><TR><TD BGCOLOR="#e2ebf7"><B>brick_from_cell</B></TD></TR><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="13">code, x, y</FONT></TD></TR></TABLE>>];
+  keep [label=<<TABLE STYLE="rounded" BORDER="1" CELLBORDER="0" CELLSPACING="1" CELLPADDING="3" COLOR="#8a8a8a"><TR><TD BGCOLOR="#eeeeee"><B>filter</B></TD></TR><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="13">ячейки</FONT></TD></TR></TABLE>>];
+  visible [label=<<TABLE STYLE="rounded" BORDER="1" CELLBORDER="0" CELLSPACING="1" CELLPADDING="3" COLOR="#c0582b"><TR><TD BGCOLOR="#fbe3d6"><B>is_visible</B></TD></TR><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="13">== 1</FONT></TD></TR></TABLE>>];
+  select [label=<<TABLE STYLE="rounded" BORDER="1" CELLBORDER="0" CELLSPACING="1" CELLPADDING="3" COLOR="#8a8a8a"><TR><TD BGCOLOR="#eeeeee"><B>filter</B></TD></TR><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="13">кирпичи</FONT></TD></TR></TABLE>>];
+  fold [label=<<TABLE STYLE="rounded" BORDER="1" CELLBORDER="0" CELLSPACING="1" CELLPADDING="3" COLOR="#8a8a8a"><TR><TD BGCOLOR="#eeeeee"><B>reduce</B></TD></TR><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="13">старт 0</FONT></TD></TR></TABLE>>];
+  inc [label=<<TABLE STYLE="rounded" BORDER="1" CELLBORDER="0" CELLSPACING="1" CELLPADDING="3" COLOR="#2e7d4f"><TR><TD BGCOLOR="#e3f1e6"><B>increment_count</B></TD></TR><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="13">acc + 1</FONT></TD></TR></TABLE>>];
+  L0 [fontname="Segoe UI",fontsize=14,fontcolor="#1f4e8c",label="Запуск"];
+  {rank=same; L0; launch;}
+  L1 [fontname="Segoe UI",fontsize=14,fontcolor="#1f4e8c",label="Игра"];
+  {rank=same; L1; init; start;}
+  L2 [fontname="Segoe UI",fontsize=14,fontcolor="#1f4e8c",label="Подготовка и кадр"];
+  {rank=same; L2; reset; win; draw; move;}
+  L3 [fontname="Segoe UI",fontsize=14,fontcolor="#1f4e8c",label="Игровая логика"];
+  {rank=same; L3; build; count; hit;}
+  L4 [fontname="Segoe UI",fontsize=14,fontcolor="#1f4e8c",label="Инструменты"];
+  {rank=same; L4; rows; flatten; mapping; fold; select;}
+  L5 [fontname="Segoe UI",fontsize=14,fontcolor="#1f4e8c",label="Правила обработки"];
+  {rank=same; L5; row; fromcell; inc; visible;}
+  L6 [fontname="Segoe UI",fontsize=14,fontcolor="#1f4e8c",label="Обход и создание"];
+  {rank=same; L6; codes; keep; factory;}
+  L7 [fontname="Segoe UI",fontsize=14,fontcolor="#1f4e8c",label="Ячейки и Brick"];
+  {rank=same; L7; cell; nonempty; brick; pos; vis; render; get;}
+  L8 [fontname="Segoe UI",fontsize=14,fontcolor="#1f4e8c",label="Геометрия и вывод"];
+  {rank=same; L8; rect; paint;}
+  L9 [fontname="Segoe UI",fontsize=14,fontcolor="#1f4e8c",label="Библиотека"];
+  {rank=same; L9; pg;}
+  L0 -> L1 -> L2 -> L3 -> L4 -> L5 -> L6 -> L7 -> L8 -> L9 [style=invis,weight=70];
+  launch -> {init start};
+  start -> {reset build win draw move};
+  init -> build;
+  reset -> build;
+  win -> count;
+  move -> hit;
+  render -> paint;
+  factory -> {brick pos};
+  brick -> rect;
+  pos -> rect;
+  rect -> pg;
+  build -> {rows flatten mapping};
+  row -> {codes keep};
+  fromcell -> factory;
+  count -> {fold select};
+  visible -> vis;
+  draw -> {visible render};
+  hit -> {visible get};
+  rows -> row [style=dashed,color="#245993",penwidth=1.35];
+  codes -> cell [style=dashed,color="#245993",penwidth=1.35];
+  keep -> nonempty [style=dashed,color="#245993",penwidth=1.35];
+  mapping -> fromcell [style=dashed,color="#245993",penwidth=1.35];
+  fold -> inc [style=dashed,color="#245993",penwidth=1.35];
+  select -> visible [style=dashed,color="#245993",penwidth=1.35];
+  graph [fontname="Segoe UI",fontsize=14,label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="4"><TR><TD BGCOLOR="#fbe3d6">Действие</TD><TD BGCOLOR="#e3f1e6">Вычисление</TD><TD BGCOLOR="#e2ebf7">Данные</TD><TD BGCOLOR="#eeeeee">Язык и библиотеки</TD><TD>[+] Собранная функция    * Спорное положение</TD></TR><TR><TD COLSPAN="5">Сплошная стрелка — прямой вызов, пунктир — вызов переданной функции. Повторные узлы показывают разные применения.</TD></TR></TABLE>>];
+}
