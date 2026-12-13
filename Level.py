@@ -1,5 +1,6 @@
 from init_glob_vars import *
 from Brick import make_brick
+from lists import map_with_index
 
 
 # Отрисовка целых кирпичей уровня
@@ -23,14 +24,26 @@ def parse_level(line_):
     return ast.literal_eval(line_)
 
 
+def is_nonempty(cell):
+    code, _, _ = cell
+    return code != 0
+
+
+# Сохраняем исходные координаты до отбора непустых ячеек
+def row_to_cells(row, y):
+    def make_cell(code, x):
+        return (code, x, y)
+
+    cells = map_with_index(row, make_cell)
+    return list(filter(is_nonempty, cells))
+
+
 # Заполним массив кирпичами по матрице уровня
 def make_level_bricks(level_):
     level_bricks = []
     for i in range(len(level_)):
-        for j in range(len(level_[i])):
-            # Заполним массив кирпичами если не равно 0
-            if level_[i][j] != 0:
-                level_bricks.append(make_brick(level_[i][j], j, i))
+        for code, x, y in row_to_cells(level_[i], i):
+            level_bricks.append(make_brick(code, x, y))
     return level_bricks
 
 
