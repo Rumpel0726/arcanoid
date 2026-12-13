@@ -1,6 +1,6 @@
 from init_glob_vars import *
 from Brick import make_brick
-from lists import map_with_index
+from lists import concat, map_with_index
 
 
 # Отрисовка целых кирпичей уровня
@@ -38,13 +38,17 @@ def row_to_cells(row, y):
     return list(filter(is_nonempty, cells))
 
 
-# Заполним массив кирпичами по матрице уровня
+def brick_from_cell(cell):
+    code, x, y = cell
+    return make_brick(code, x, y)
+
+
+# Создание кирпичей по матрице уровня
 def make_level_bricks(level_):
-    level_bricks = []
-    for i in range(len(level_)):
-        for code, x, y in row_to_cells(level_[i], i):
-            level_bricks.append(make_brick(code, x, y))
-    return level_bricks
+    rows = map_with_index(level_, row_to_cells)
+    cells = concat(rows)
+    bricks = map(brick_from_cell, cells)
+    return list(bricks)
 
 
 # Количество целых кирпичей
