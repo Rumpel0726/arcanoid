@@ -1,7 +1,7 @@
 from init_glob_vars import *
 import random as rn
 from Bonus import make_bonus, choose_bonus_type
-from Brick import brick_score, next_brick_color
+from Brick import brick_score, is_visible, next_brick_color
 from lists import add_element_last
 
 
@@ -77,7 +77,7 @@ def bounce_side_wall(ball_, radius_, field_w_, dx_):
 
 # Мячик попал в целый кирпич
 def is_brick_hit(ball_, brick_):
-    return ball_.colliderect(brick_.get_rect()) and brick_.get_visible() == 1
+    return ball_.colliderect(brick_.get_rect()) and is_visible(brick_)
 
 
 # Мячик долетел до верхней стены

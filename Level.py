@@ -7,9 +7,9 @@ from lists import concat, map_with_index
 
 # Отрисовка целых кирпичей уровня
 def draw_bricks(level_bricks):
-    for i in range(len(level_bricks)):
-        if level_bricks[i].get_visible() == 1:
-            level_bricks[i].draw()
+    for brick in level_bricks:
+        if is_visible(brick):
+            brick.draw()
 
 
 # Чтение уровней из файла (один раз при запуске)
