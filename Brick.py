@@ -41,6 +41,10 @@ class Brick():
         return self.bonus
 
 
+def is_visible(brick):
+    return brick.get_visible() == 1
+
+
 # Прямоугольник кирпича по его месту в сетке уровня
 def brick_rect_by_pos(x_pos_, y_pos_, w_, h_):
     return pygame.Rect((x_pos_ * (w_ + 4) + 2, y_pos_ * (h_ + 4) + 2, w_, h_))

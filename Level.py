@@ -1,5 +1,7 @@
+from functools import reduce
+
 from init_glob_vars import *
-from Brick import make_brick
+from Brick import is_visible, make_brick
 from lists import concat, map_with_index
 
 
@@ -51,13 +53,14 @@ def make_level_bricks(level_):
     return list(bricks)
 
 
+def increment_count(acc, brick):
+    return acc + 1
+
+
 # Количество целых кирпичей
 def count_visible_bricks(level_bricks):
-    cnt_brick = 0
-    for i in level_bricks:
-        if i.get_visible() == 1:
-            cnt_brick += 1
-    return cnt_brick
+    visible = filter(is_visible, level_bricks)
+    return reduce(increment_count, visible, 0)
 
 
 # Уровень пройден, если осталось меньше 10 кирпичей
